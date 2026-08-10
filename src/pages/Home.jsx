@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import UserForm from "../components/UserForm";
 import { getUsers, createUser, updateUser, deleteUser } from "../api";
+import UserSkeleton from "../components/UserSkeleton";
 
 function Home() {
   const [users, setUsers] = useState([]);
@@ -79,9 +80,16 @@ function Home() {
 
   if (loading) {
     return (
-      <div className="center-message">
-        <div className="spinner"></div>
-        <p>Loading users...</p>
+      <div className="container">
+        <header className="header">
+          <h1>User Management Assignment by SynLabs.io</h1>
+        </header>
+        <UserForm user={editingUser}
+          onSubmit={editingUser ? handleUpdate : handleCreate}
+          onCancel={() => setEditingUser(null)}
+        />
+        <h2 className="section-title">Users</h2>
+        <UserSkeleton />
       </div>
     );
   }
