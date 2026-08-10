@@ -44,18 +44,18 @@ function UserForm({ user, onSubmit, onCancel }) {
     <form className="user-form" onSubmit={handleSubmit}>
       <h2>{user ? "Edit User" : "Create User"}</h2>
 
-      //name
+      {/* name */}
       <input type="text" name="name" placeholder="Name" value={formData.name} onChange={handleChange} required />
-      //email
+      {/* email */}
       <input type="email" name="email" placeholder="Email" value={formData.email} onChange={handleChange} required />
-      //phone
+      {/* phone */}
       <input type="text" name="phone" placeholder="Phone" value={formData.phone} onChange={handleChange} required />
 
       <div className="form-buttons">
         <button type="submit" disabled={loading}>
           {loading ? "Saving..." : user ? "Update User" : "Create User"}
         </button> 
-        
+
         {user && (
           <button type="button" className="cancel-btn" onClick={onCancel}>  Cancel </button>
         )}
